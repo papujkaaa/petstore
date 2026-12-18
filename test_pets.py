@@ -27,7 +27,6 @@ def test_create_pet_with_valid_data(base_url):
     delete_resp = requests.delete(f"{base_url}/pet/{random_id}", timeout=5)
     assert delete_resp.status_code == 200
     get_resp = requests.get(f"{base_url}/pet/{random_id}", timeout=5)
-    assert get_resp.status_code == 200
     assert get_resp.status_code == 404
 
 def test_get_pet_by_id(base_url):
