@@ -24,9 +24,10 @@ def test_create_pet_with_valid_data(base_url):
     assert create_resp.status_code == 200
     pet = create_resp.json()
     assert (pet["id"], pet["name"], pet["status"]) == (random_id, "patrick", "available")
-    delete_resp = requests.delete(f"{base_url}/pet/{random_id}")
+    delete_resp = requests.delete(f"{base_url}/pet/{random_id}", timeout=5)
     assert delete_resp.status_code == 200
-    get_resp = requests.get(f"{base_url}/pet/{random_id}")
+    get_resp = requests.get(f"{base_url}/pet/{random_id}", timeout=5)
+    assert get_resp.status_code == 200
     assert get_resp.status_code == 404
 
 def test_get_pet_by_id(base_url):
@@ -38,13 +39,13 @@ def test_get_pet_by_id(base_url):
                                         "status": "available"},
                                 timeout=5)
     assert create_resp.status_code == 200
-    get_resp = requests.get(f"{base_url}/pet/{random_id}")
+    get_resp = requests.get(f"{base_url}/pet/{random_id}", timeout=5)
     assert get_resp.status_code == 200
     pet = get_resp.json()
     assert (pet["id"], pet["name"], pet["status"]) == (random_id, "koshak", "available")
-    delete_resp = requests.delete(f"{base_url}/pet/{random_id}")
+    delete_resp = requests.delete(f"{base_url}/pet/{random_id}", timeout=5)
     assert delete_resp.status_code == 200
-    assert requests.get(f"{base_url}/pet/{random_id}").status_code == 404
+    assert requests.get(f"{base_url}/pet/{random_id}", timeout=5).status_code == 404
 
 def test_get_existing_pet_from_list(base_url):
     get_resp = requests.get(f"{base_url}/pet/findByStatus",
@@ -53,7 +54,7 @@ def test_get_existing_pet_from_list(base_url):
     assert get_resp.status_code == 200
     pets = get_resp.json()
     pet_id = pets[0]["id"]
-    pet_resp = requests.get(f"{base_url}/pet/{pet_id}")
+    pet_resp = requests.get(f"{base_url}/pet/{pet_id}", timeout=5)
     assert pet_resp.status_code == 200
     assert pet_resp.json()["id"] == pet_id
 
@@ -66,6 +67,6 @@ def test_delete_pet_removes_it(base_url):
                                       "status": "available"},
                                 timeout=5)
     assert create_resp.status_code == 200
-    delete_resp = requests.delete(f"{base_url}/pet/{random_id}")
+    delete_resp = requests.delete(f"{base_url}/pet/{random_id}", timeout=5)
     assert delete_resp.status_code == 200
-    assert requests.get(f"{base_url}/pet/{random_id}").status_code == 404
+    assert requests.get(f"{base_url}/pet/{random_id}", timeout=5).status_code == 404
